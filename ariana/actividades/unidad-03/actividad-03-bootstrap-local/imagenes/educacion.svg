@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Aprendizaje compartido</title>
+  <desc id="desc">Ilustración de una mentora leyendo con estudiantes en un aula luminosa.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#d9e9d8"/><stop offset="1" stop-color="#fff1d7"/></linearGradient>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1600v900H0z"/>
+  <path fill="#98bda9" d="M90 115h540v360H90z"/><path fill="#d4e8da" d="M115 140h490v310H115z"/>
+  <path stroke="#98bda9" stroke-width="18" d="M360 140v310M115 295h490"/>
+  <path fill="#e0b974" d="M0 666h1600v234H0z"/>
+  <path fill="#fff8e9" d="M840 94h590v305H840z"/><path fill="#508d75" d="M910 338q120-210 230 0 115-185 220 0z"/>
+  <g stroke="#263e39" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="544" cy="477" r="52" fill="#bb795a"/><path fill="#5b7587" d="M464 543h162l50 210H420z"/><path fill="none" d="m474 583-82 103m221-103 80 93"/>
+    <circle cx="833" cy="574" r="44" fill="#e0ad81"/><path fill="#d88954" d="M766 628h136l38 153H730z"/><path fill="none" d="m773 663-74 76m195-76 66 76"/>
+    <circle cx="1128" cy="572" r="44" fill="#815a43"/><path fill="#527e69" d="M1062 627h135l42 154h-217z"/><path fill="none" d="m1069 663-67 76m195-76 75 76"/>
+  </g>
+  <path fill="#f5ce77" d="M652 480q50-80 96 0l-44 58h-12z"/>
+  <path fill="#fff7e7" stroke="#263e39" stroke-width="9" d="M670 518h142l-12 88H658z"/>
+  <path stroke="#bf7d45" stroke-width="8" d="M689 546h91m-94 22h85"/>
+  <g fill="#e99259"><circle cx="240" cy="655" r="27"/><circle cx="1360" cy="630" r="32"/><circle cx="305" cy="675" r="20"/></g>
+</svg>

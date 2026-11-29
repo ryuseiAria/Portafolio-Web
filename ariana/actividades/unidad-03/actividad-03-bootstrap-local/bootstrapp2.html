@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resident Evil - Umbrella Database</title>
+  <!-- Bootstrap 5.3 CSS Local -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Bootstrap Icons (Opcional, pero recomendado) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <style>
+    /* Personalización estética Resident Evil */
+    :root {
+      --re-red: #dc3545;
+      --re-dark-bg: #0e0f11;
+      --re-card-bg: #181a1e;
+    }
+
+    body {
+      background-color: var(--re-dark-bg);
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar-brand span {
+      color: var(--re-red);
+      font-weight: bold;
+    }
+
+    .hero-carousel img {
+      height: 480px;
+      object-fit: cover;
+      filter: brightness(0.7);
+    }
+
+    .badge-biohazard {
+      background-color: var(--re-red);
+      color: white;
+    }
+
+    .table-umbrella {
+      background-color: var(--re-card-bg);
+    }
+
+    .footer-umbrella {
+      border-top: 2px solid var(--re-red);
+      background-color: #08090a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVBAR (5 opciones) -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-danger">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-radioactive text-danger fs-3"></i>
+        <span>UMBRELLA</span> CORP
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#inicio">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#galeria">Galería</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#estadisticas">Estadísticas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#armas">Bioterrorismo</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contacto">Contacto</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN INICIO / HERO -->
+  <header id="inicio" class="py-5 text-center bg-black border-bottom border-secondary">
+    <div class="container">
+      <h1 class="display-4 fw-bold text-danger">BASE DE DATOS R.P.D. & UMBRELLA</h1>
+      <p class="lead text-secondary">Registro confidencial de incidentes bioorgánicos y personal táctico.</p>
+    </div>
+  </header>
+
+  <!-- 2. CARRUSEL CON IMÁGENES LOCALES (5 Imágenes) -->
+  <section id="galeria" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4 text-uppercase border-bottom border-danger pb-2">Archivo de Imágenes Class-A</h2>
+      
+      <div id="carouselResidentEvil" class="carousel slide hero-carousel shadow-lg rounded overflow-hidden" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselResidentEvil" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselResidentEvil" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselResidentEvil" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          <button type="button" data-bs-target="#carouselResidentEvil" data-bs-slide-to="3" aria-label="Slide 4"></button>
+          <button type="button" data-bs-target="#carouselResidentEvil" data-bs-slide-to="4" aria-label="Slide 5"></button>
+        </div>
+        
+        <div class="carousel-inner">
+          <!-- Reemplaza la ruta de 'src' por tus imágenes guardadas localmente (ej: img/imagen1.jpg) -->
+          <div class="carousel-item active">
+            <img src="imagenes/imagen1.jpg" class="d-block w-100" alt="Incidente Raccoon City">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-3 rounded">
+              <h5>Incidente de Raccoon City (1998)</h5>
+              <p>Brote masivo del Virus-T en zonas urbanas.</p>
+            </div>
+          </div>
+          
+          <div class="carousel-item">
+            <img src="imagenes/imagen2.jpg" class="d-block w-100" alt="S.T.A.R.S. Alpha Team">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-3 rounded">
+              <h5>División S.T.A.R.S.</h5>
+              <p>Unidad de tácticas especiales de rescate del Departamento de Policía.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="imagenes/imagen3.jpg" class="d-block w-100" alt="B.O.W. Nemesis">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-3 rounded">
+              <h5>B.O.W. Nemesis T-Type</h5>
+              <p>Arma biológica de búsqueda e infiltración rápida.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="imagenes/imagen4.jpg" class="d-block w-100" alt="Laboratorio Arklay">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-3 rounded">
+              <h5>Laboratorios Subterráneos NEST</h5>
+              <p>Instalación principal de investigación genética de Umbrella.</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <img src="imagenes/imagen5.jpg" class="d-block w-100" alt="Agentes de Campo">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-3 rounded">
+              <h5>Agentes Operativos</h5>
+              <p>Supervivientes y combatientes anti-bioterrorismo.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselResidentEvil" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselResidentEvil" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TABLA DE ESTADÍSTICAS (Uso del Grid System) -->
+  <section id="estadisticas" class="py-5 bg-black">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-12 text-center">
+          <h2 class="text-uppercase border-bottom border-danger pb-2 d-inline-block">Estadísticas de Sujetos de Prueba</h2>
+          <p class="text-muted">Registro operacional de bajas, virus y amenazas identificadas.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-lg-10 offset-lg-1">
+          <div class="table-responsive shadow rounded">
+            <table class="table table-dark table-hover table-bordered align-middle mb-0">
+              <thead class="table-danger text-uppercase">
+                <tr>
+                  <th scope="col">ID Sujeto / Virus</th>
+                  <th scope="col">Clasificación</th>
+                  <th scope="col">Nivel de Amenaza</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Tasa de Mortalidad</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>T-Virus</strong> (Tyrant)</td>
+                  <td>Patógeno Viral</td>
+                  <td><span class="badge bg-danger">Alto</span></td>
+                  <td>Incurable / Fuga</td>
+                  <td>98.5%</td>
+                </tr>
+                <tr>
+                  <td><strong>G-Virus</strong></td>
+                  <td>Mutágeno Celular</td>
+                  <td><span class="badge bg-danger">Extremo</span></td>
+                  <td>Aislado</td>
+                  <td>99.9%</td>
+                </tr>
+                <tr>
+                  <td><strong>Las Plagas</strong></td>
+                  <td>Organismo Parasitario</td>
+                  <td><span class="badge bg-warning text-dark">Medio-Alto</span></td>
+                  <td>Bajo Control Bioterrorista</td>
+                  <td>85.0%</td>
+                </tr>
+                <tr>
+                  <td><strong>Virus C</strong></td>
+                  <td>Bioterrorismo Urbano</td>
+                  <td><span class="badge bg-danger">Extremo</span></td>
+                  <td>Activo</td>
+                  <td>95.2%</td>
+                </tr>
+                <tr>
+                  <td><strong>Mold (Moho)</strong></td>
+                  <td>Regenerativo / Psíquico</td>
+                  <td><span class="badge bg-warning text-dark">Variable</span></td>
+                  <td>En Observación</td>
+                  <td>90.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN ADICIONAL CON SISTEMA DE GRILLAS (Tarjetas de Personajes) -->
+  <section id="armas" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4 text-uppercase border-bottom border-danger pb-2">Agentes Destacados</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100 border-secondary bg-dark">
+            <div class="card-body">
+              <h5 class="card-title text-danger">Leon S. Kennedy</h5>
+              <h6 class="card-subtitle mb-2 text-muted">Agente Federal</h6>
+              <p class="card-text">Superviviente de Raccoon City y especialista en rescates de alto riesgo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100 border-secondary bg-dark">
+            <div class="card-body">
+              <h5 class="card-title text-danger">Jill Valentine</h5>
+              <h6 class="card-subtitle mb-2 text-muted">Ex-S.T.A.R.S. / B.S.A.A.</h6>
+              <p class="card-text">Especialista en desactivación de explosivos y combate biológico.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100 border-secondary bg-dark">
+            <div class="card-body">
+              <h5 class="card-title text-danger">Chris Redfield</h5>
+              <h6 class="card-subtitle mb-2 text-muted">Líder de Unidad B.S.A.A.</h6>
+              <p class="card-text">Pionero en la lucha contra el bioterrorismo a nivel mundial.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card h-100 border-secondary bg-dark">
+            <div class="card-body">
+              <h5 class="card-title text-danger">Ada Wong</h5>
+              <h6 class="card-subtitle mb-2 text-muted">Mercenaria / Espía</h6>
+              <p class="card-text">Agente independiente experta en recolección de muestras biológicas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FORMULARIO DE CONTACTO -->
+  <section id="contacto" class="py-5 bg-black">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card bg-dark border border-danger shadow">
+            <div class="card-body p-4">
+              <h3 class="text-center text-danger mb-3">REPORTE DE INCIDENTE</h3>
+              <p class="text-muted text-center small mb-4">Envía una alerta confidencial al centro de respuesta rápida de Umbrella Corporation.</p>
+              
+              <form>
+                <div class="mb-3">
+                  <label for="nombre" class="form-label">Nombre / Código de Agente</label>
+                  <input type="text" class="form-control bg-secondary text-white border-0" id="nombre" placeholder="Ej: Agente Redfield" required>
+                </div>
+                
+                <div class="mb-3">
+                  <label for="email" class="form-label">Correo Electrónico Oficial</label>
+                  <input type="email" class="form-control bg-secondary text-white border-0" id="email" placeholder="agente@umbrella.com" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="tipoInfeccion" class="form-label">Nivel de Amenaza Observado</label>
+                  <select class="form-select bg-secondary text-white border-0" id="tipoInfeccion">
+                    <option selected>Selecciona un nivel...</option>
+                    <option value="1">Bajo (Infectados estándar)</option>
+                    <option value="2">Medio (Sujetos mutados)</option>
+                    <option value="3">Crítico (Brotes masivos de B.O.W.)</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="mensaje" class="form-label">Detalles de la Situación</label>
+                  <textarea class="form-control bg-secondary text-white border-0" id="mensaje" rows="4" placeholder="Describa la ubicación y condición del brote..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-danger w-100 fw-bold">ENVIAR ALERTA DE EMERGENCIA</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PIE DE PÁGINA (FOOTER) -->
+  <footer class="footer-umbrella pt-5 pb-3 text-secondary">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <!-- Columna 1: Info Corporativa -->
+        <div class="col-12 col-md-4">
+          <h5 class="text-white mb-3"><i class="bi bi-radioactive text-danger"></i> Umbrella Corp.</h5>
+          <p class="small">Preservando la salud de la humanidad mediante biotecnología avanzada e investigación farmacéutica de vanguardia.</p>
+        </div>
+
+        <!-- Columna 2: Enlaces Rápidos -->
+        <div class="col-12 col-md-4">
+          <h5 class="text-white mb-3">Enlaces del Sistema</h5>
+          <ul class="list-unstyled">
+            <li><a href="#inicio" class="text-secondary text-decoration-none hover-danger">Inicio</a></li>
+            <li><a href="#galeria" class="text-secondary text-decoration-none">Galería de Imágenes</a></li>
+            <li><a href="#estadisticas" class="text-secondary text-decoration-none">Estadísticas de Brotes</a></li>
+            <li><a href="#contacto" class="text-secondary text-decoration-none">Reportar Emergencia</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Datos de Contacto y Estudiante -->
+        <div class="col-12 col-md-4">
+          <h5 class="text-white mb-3">Datos del Proyecto</h5>
+          <p class="small mb-1"><strong>Contacto Oficial:</strong> security@umbrella.corp</p>
+          <p class="small mb-1"><strong>Ubicación:</strong> Raccoon City / Arklay Labs</p>
+          <hr class="border-secondary my-2">
+          <p class="small mb-1 text-light"><strong>Estudiante:</strong> [Tu Nombre Aquí]</p>
+          <p class="small mb-1 text-light"><strong>Materia / Curso:</strong> [Tu Materia / Paralelo]</p>
+          <p class="small text-light"><strong>Versión Bootstrap:</strong> 5.3.8</p>
+        </div>
+      </div>
+
+      <hr class="border-secondary">
+
+      <div class="row">
+        <div class="col-12 text-center small">
+          <p class="mb-0">&copy; 2026 Umbrella Corporation. Todos los derechos reservados. Proyecto Académico.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Local (Para que funcionen el menú hamburguesa y el carrusel) -->
+ <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
