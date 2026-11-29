@@ -1,0 +1,192 @@
+/* Variables generales de colores */
+:root {
+    --bg-oscuro: #121212;
+    --card-oscuro: #1e1e1e;
+    --text-oscuro: #e0e0e0;
+    --primary: #f72585;
+    --accent: #4361ee;
+}
+
+/* Modo Oscuro por defecto */
+body.modo-oscuro {
+    background-color: var(--bg-oscuro);
+    color: var(--text-oscuro);
+}
+
+body.modo-oscuro header {
+    background: linear-gradient(135deg, #3a0ca3, #7209b7);
+}
+
+body.modo-oscuro section {
+    background-color: var(--card-oscuro);
+    border: 1px solid #333;
+}
+
+body.modo-oscuro .tarjeta-radio {
+    background-color: #262626;
+}
+
+body.modo-oscuro .tarjeta-director {
+    background-color: #262626;
+}
+
+/* Modo Claro */
+body.modo-claro {
+    background-color: #f4f4f9;
+    color: #222;
+}
+
+body.modo-claro header {
+    background: linear-gradient(135deg, #4361ee, #4cc9f0);
+}
+
+body.modo-claro section {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+body.modo-claro .tarjeta-radio {
+    background-color: #f0f0f5;
+}
+
+body.modo-claro .tarjeta-director {
+    background-color: #f9f9fb;
+}
+
+/* Estilos Generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    transition: background 0.3s, color 0.3s;
+}
+
+header {
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.8rem;
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+section {
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+}
+
+h2 {
+    color: var(--primary);
+    margin-top: 0;
+    border-bottom: 2px solid rgba(128,128,128,0.2);
+    padding-bottom: 0.5rem;
+}
+
+/* Controles de tema y botones */
+.control-tema {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.btn-accion, .control-tema button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: opacity 0.2s;
+}
+
+.btn-accion:hover, .control-tema button:hover {
+    opacity: 0.85;
+}
+
+/* Radios y tarjetas de era */
+.form-eras {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.tarjeta-radio {
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.tarjeta-radio:hover {
+    transform: translateX(5px);
+}
+
+.visor-oculto {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(247, 37, 133, 0.08);
+    border-left: 5px solid var(--primary);
+    border-radius: 6px;
+}
+
+.visor-activo {
+    display: block;
+}
+
+/* Tarjetas de directores con getElementsByClassName */
+.tarjeta-director {
+    padding: 1.2rem;
+    margin: 1rem 0;
+    border-radius: 8px;
+    cursor: pointer;
+    border-left: 5px solid var(--accent);
+    transition: all 0.3s ease;
+}
+
+.tarjeta-director h3 {
+    margin: 0 0 0.3rem 0;
+}
+
+.sub-director {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.detalle-oculto {
+    display: none;
+    margin-top: 0.8rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Clase aplicada por JS para expandir director */
+.tarjeta-activa {
+    background-color: rgba(67, 97, 238, 0.1) !important;
+    border-left-color: var(--primary) !important;
+}
+
+.tarjeta-activa .detalle-oculto {
+    display: block;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    opacity: 0.6;
+}

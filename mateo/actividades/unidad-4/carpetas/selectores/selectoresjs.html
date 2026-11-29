@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopedia del Cine - Historia y Evolución</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body id="cuerpo-web" class="modo-oscuro">
+
+    <!-- Botón flotante para cambiar tema -->
+    <div class="control-tema">
+        <button id="btn-modo" onclick="alternarModoColor()">Cambiar a Modo Claro</button>
+    </div>
+
+    <header id="cabecera-principal">
+        <h1 id="titulo-principal">Historia del cine</h1>
+        <p>Un viaje inmersivo por las etapas que definieron el arte de la pantalla grande.</p>
+    </header>
+
+    <main class="contenedor">
+        
+        <!-- SECCIÓN 1: getElementsByName (Selector dinámico de eras con contenido rico) -->
+        <section class="bloque-seccion">
+            <h2>Línea de Tiempo Interactiva</h2>
+            <p>Selecciona una etapa histórica para descubrir sus características principales:</p>
+            
+            <form class="form-eras">
+                <label class="tarjeta-radio">
+                    <input type="radio" name="era-cine" value="origenes" onchange="gestionarCambioEra()"> 
+                    <span>1. Los Orígenes y Cine Mudo (1895-1927)</span>
+                </label>
+                <label class="tarjeta-radio">
+                    <input type="radio" name="era-cine" value="dorada" onchange="gestionarCambioEra()"> 
+                    <span>2. La Época Dorada de Hollywood (1928-1959)</span>
+                </label>
+                <label class="tarjeta-radio">
+                    <input type="radio" name="era-cine" value="moderno" onchange="gestionarCambioEra()"> 
+                    <span>3. El Cine Contemporáneo y Digital (1960-Presente)</span>
+                </label>
+            </form>
+            
+            <!-- Contenedor dinámico -->
+            <div id="visor-era" class="visor-oculto">
+                <h3 id="info-titulo"></h3>
+                <p id="info-texto"></p>
+                <ul id="info-detalles"></ul>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: getElementsByClassName (Tarjetas interactivas de directores icónicos) -->
+        <section class="bloque-seccion">
+            <h2>Maestros del Séptimo Arte</h2>
+            <p>Haz clic en cualquier tarjeta para desplegar su biografía y aportes fundamentales.</p>
+            
+            <div class="tarjeta-director" onclick="expandirDirector(this)">
+                <h3>Georges Méliès</h3>
+                <span class="sub-director">El ilusionista del cine (1861-1938)</span>
+                <p class="detalle-oculto">Pionero de los efectos especiales y la ciencia ficción. Creador de la legendaria obra "Viaje a la Luna" (1902), introdujo el uso de maquetas, fundidos y la fantasía en el cine primitivo.</p>
+            </div>
+
+            <div class="tarjeta-director" onclick="expandirDirector(this)">
+                <h3>Charlie Chaplin</h3>
+                <span class="sub-director">El titán de la comedia muda (1889-1977)</span>
+                <p class="detalle-oculto">Inmortalizó el personaje de "Charlot". Utilizó la sátira social y la comedia física para conectar profundamente con las emociones humanas en tiempos de crisis global.</p>
+            </div>
+
+            <div class="tarjeta-director" onclick="expandirDirector(this)">
+                <h3>Stanley Kubrick</h3>
+                <span class="sub-director">El perfeccionista visual (1928-1999)</span>
+                <p class="detalle-oculto">Reconocido por su meticulosidad técnica, innovación en la perspectiva de lentes, uso de música culta y tramas de profunda ambigüedad filosófica en géneros como la ciencia ficción y el terror.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: getElementsByTagName (Control global de encabezados h2) -->
+        <section class="bloque-seccion">
+            <h2>Personalización de Interfaz</h2>
+            <p>Ajusta el tamaño visual de todos los subtítulos principales de la página mediante etiquetas.</p>
+            <button class="btn-accion" onclick="agrandarSubtitulos()">Acentuar Subtítulos (H2)</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Enciclopedia Interactiva de Historia del Cine &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
