@@ -1,0 +1,51 @@
+h2 {
+    color: #080a22;
+    background-color: rgb(243, 153, 220);
+}
+
+#parrafo1 {
+    color: rgb(25, 62, 97);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: bold;
+}
+
+span {
+    color: blueviolet;
+    background-color: bisque;
+}
+h3{
+    color:antiquewhite;
+    background-color:black;
+}
+#parrafo2{
+    color: rgb(69, 12, 92);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: bold;
+}
+#pro2{
+    color:rgb(232, 147, 240);
+    background-color: #080a22;
+}
+#parrafo3{ 
+    color: rgba(218, 29, 224, 0.726);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: bold;
+}
+#pro3{
+    color:black;
+    background-color: rgb(243, 159, 184);
+
+}
+#parrafo4{
+    color: rgb(216, 133, 154);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    font-style: oblique;
+    font-weight: 600;
+}

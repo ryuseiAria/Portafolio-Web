@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mundo Series</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; }
+    #pagina { min-height: 100vh; background: #f4f1ea; color: #222; transition: background 0.3s, color 0.3s; }
+    header { background: #341f44; color: #fff; padding: 24px 16px 16px; text-align: center; }
+    header h1 { margin: 0 0 6px; }
+    header p { margin: 0 0 14px; }
+    .herramientas button { background: #fff; color: #6b21a8; border: 0; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; margin: 3px; }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 40px; }
+    h2 { color: #6b21a8; }
+    .filtros { margin-bottom: 8px; }
+    .filtro { background: #fff; color: #152c6d; border: 2px solid #280a6e; padding: 8px 16px; border-radius: 20px; cursor: pointer; margin-right: 6px; }
+    .filtro.activo { background: #14045c; color: #fff; }
+    #cantidad { font-size: 14px; color: #666; }
+    .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 12px; }
+    .tarjeta { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    
+    
+    .tarjeta .foto { height: 140px; width: 100%; overflow: hidden; }
+    .tarjeta .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .tarjeta .texto { padding: 12px 16px 16px; }
+    .tarjeta h3 { margin: 0 0 6px; }
+    .tarjeta p { margin: 0; }
+    .etiqueta { display: inline-block; margin-top: 8px; font-size: 12px; padding: 3px 10px; border-radius: 12px; background: #f3e8ff; color: #6b21a8; }
+
+    .planificador { background: #fff; padding: 20px; border-radius: 10px; margin-top: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .planificador label { margin-right: 14px; }
+    .campo { margin-bottom: 16px; }
+    .campo > p { font-weight: bold; margin: 0 0 6px; }
+    input[type=text] { padding: 8px; border: 1px solid #aaa; border-radius: 6px; width: 260px; max-width: 100%; }
+    .enviar { background: #150c8f; color: #fff; border: 0; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 15px; }
+    #resumen { margin-top: 16px; padding: 14px; border-radius: 8px; background: #f3e8ff; display: none; }
+    footer { text-align: center; padding: 16px; font-size: 13px; color: #777; }
+
+    /* Modo oscuro */
+    #pagina.oscuro { background: #1e1f22; color: #e8e8e8; }
+    #pagina.oscuro h2 { color: #c084fc; }
+    #pagina.oscuro .tarjeta, #pagina.oscuro .planificador { background: #2b2d31; }
+    #pagina.oscuro .filtro { background: #2b2d31; color: #c084fc; border-color: #c084fc; }
+    #pagina.oscuro .filtro.activo { background: #c084fc; color: #1e1f22; }
+    #pagina.oscuro .etiqueta { background: #4a1d6d; color: #e9d5ff; }
+    #pagina.oscuro #resumen { background: #3b0764; }
+    #pagina.oscuro input[type=text] { background: #1e1f22; color: #eee; border-color: #666; }
+    #pagina.oscuro #cantidad, #pagina.oscuro footer { color: #aaa; }
+  </style>
+</head>
+<body>
+  <div id="pagina">
+
+    <header>
+      <h1 id="titulo">SERIES</h1>
+      <p>Descubre las mejores series recomendadas para maratonear</p>
+      <div class="herramientas">
+        <button id="btnOscuro"> Modo oscuro</button>
+        <button id="btnMenos">A-</button>
+        <button id="btnMas">A+</button>
+      </div>
+    </header>
+
+    <main>
+      <h2>Series Destacadas</h2>
+      <p>Filtra las series según tu género preferido.</p>
+
+      <div class="filtros">
+        <button class="filtro activo" id="filtroTodos">Todos</button>
+        <button class="filtro" id="filtroScifi">Ciencia Ficción</button>
+        <button class="filtro" id="filtroDrama">Drama</button>
+        <button class="filtro" id="filtroTerror">Terror</button>
+        <span id="cantidad"></span>
+      </div>
+
+      <div class="tarjetas">
+        <article class="tarjeta scifi">
+          <div class="foto">
+            <img src="imagenes/Stranger Things.jpg" alt="Stranger Things">
+          </div>
+          <div class="texto">
+            <h3>Stranger Things</h3>
+            <p>Un grupo de amigos descubre misterios sobrenaturales y experimentos secretos en su pueblo.</p>
+            <span class="etiqueta">Ciencia Ficción</span>
+          </div>
+        </article>
+        
+        <article class="tarjeta scifi">
+          <div class="foto">
+            <img src="imagenes/Dark (2017-2020)_.jpg" alt="Dark">
+          </div>
+          <div class="texto">
+            <h3>Dark</h3>
+            <p>La desaparición de dos niños expone secretos y bucles temporales entre cuatro familias.</p>
+            <span class="etiqueta">Ciencia Ficción</span>
+          </div>
+        </article>
+
+        <article class="tarjeta drama">
+          <div class="foto">
+            <img src="imagenes/Breaking Bad - 1 of the best shows EVER.jpg" alt="Breaking Bad">
+          </div>
+          <div class="texto">
+            <h3>Breaking Bad</h3>
+            <p>Un profesor de química se transforma en metanfetaminero para asegurar el futuro de su familia.</p>
+            <span class="etiqueta">Drama</span>
+          </div>
+        </article>
+
+        <article class="tarjeta terror">
+          <div class="foto">
+            <img src="imagenes/The Last Of Us Fanart, Ahmad Ajmal.jpg" alt="The Last of Us">
+          </div>
+          <div class="texto">
+            <h3>The Last of Us</h3>
+            <p>Un contrabandista escolta a una joven a través de un EE. UU. postapocalíptico e infectado.</p>
+            <span class="etiqueta">Terror</span>
+          </div>
+        </article>
+      </div>
+
+      <h2>Arma tu Maratón</h2>
+      <form class="planificador" id="formulario">
+        <div class="campo">
+          <p>¿Cómo te llamas?</p>
+          <input type="text" id="nombre" placeholder="Tu nombre">
+        </div>
+
+        <div class="campo">
+          <p>¿Cuándo prefieres ver series?</p>
+          <label><input type="radio" name="horario" value="fines de semana"> Fines de semana</label>
+          <label><input type="radio" name="horario" value="por las noches"> Por las noches</label>
+          <label><input type="radio" name="horario" value="maratón continuo"> Maratón continuo</label>
+        </div>
+
+        <div class="campo">
+          <p>¿Qué géneros te interesan?</p>
+          <label><input type="checkbox" name="interes" value="ciencia ficción"> Ciencia Ficción</label>
+          <label><input type="checkbox" name="interes" value="drama"> Drama</label>
+          <label><input type="checkbox" name="interes" value="terror"> Terror</label>
+          <label><input type="checkbox" name="interes" value="comedia"> Comedia</label>
+        </div>
+
+        <button type="submit" class="enviar">Planear mi maratón</button>
+        <div id="resumen"></div>
+      </form>
+    </main>
+
+    <footer>
+      <p>Sitio de ejemplo - Mundo Series</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

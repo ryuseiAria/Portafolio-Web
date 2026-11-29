@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Cuidado de espacios verdes</title>
+  <desc id="desc">Ilustración de voluntarios plantando árboles en un parque con colinas verdes.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b7dcd0"/><stop offset="1" stop-color="#f5e3bb"/></linearGradient>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#83ad78"/><stop offset="1" stop-color="#326858"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <circle cx="1310" cy="170" r="92" fill="#f3c66f"/>
+  <path fill="#9cbd94" d="M0 460q350-330 730 0t870-30v470H0z"/>
+  <path fill="url(#hill)" d="M0 550q370-140 720 30t880-20v340H0z"/>
+  <path fill="#d8bd86" d="M0 758q420-170 810-70t790-60v272H0z"/>
+  <g>
+    <path fill="#604d3e" d="M190 599h35V355h-35z"/><circle cx="207" cy="332" r="105" fill="#477b58"/><circle cx="270" cy="370" r="65" fill="#5d9063"/>
+    <path fill="#604d3e" d="M1380 570h34V327h-34z"/><circle cx="1397" cy="298" r="108" fill="#477b58"/><circle cx="1337" cy="350" r="70" fill="#5d9063"/>
+    <path fill="#604d3e" d="M1170 627h25V454h-25z"/><circle cx="1182" cy="433" r="74" fill="#53875d"/>
+  </g>
+  <g stroke="#33483f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="562" cy="478" r="45" fill="#bc7f5a"/><path fill="#e59e54" d="M493 533h142l41 188H455z"/><path fill="none" d="m506 575-73 104m181-104 80 91"/>
+    <circle cx="826" cy="524" r="44" fill="#e1ae82"/><path fill="#527c70" d="M757 579h141l40 172H718z"/><path fill="none" d="m765 615-74 91m185-91 79 88"/>
+  </g>
+  <path fill="#765741" d="M670 718q78-75 156 0-78 42-156 0"/>
+  <path fill="#4c8056" d="M715 704q-62-76-29-100 55 14 43 87 13-99 72-94 21 40-86 107"/>
+  <path fill="#6b9b61" d="M1000 719q-70-70-35-97 58 9 54 84 8-94 66-91 24 39-85 104"/>
+  <path fill="#765741" d="M970 735q78-72 156 0-78 42-156 0"/>
+</svg>
