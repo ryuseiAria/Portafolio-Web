@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hipertrofia Muscular en el Gimnasio</title>
+    <!-- Vincular archivo CSS local de Bootstrap -->
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <!-- Chart.js para el gráfico estadístico -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+
+    <!-- 1. ENCABEZADO Y MENU DE NAVEGACIÓN -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-uppercase" href="#">GymHypertrophy</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion" aria-controls="menuNavegacion" aria-expanded="false" aria-label="Navegación desplegable">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuNavegacion">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#fundamentos">Fundamentos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#nutricion">Nutrición</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#rutinas">Rutinas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#estadisticas">Estadísticas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- SECCIÓN 1: CARRUSEL DE 5 IMÁGENES LOCALES -->
+        <section id="inicio" class="mb-5">
+            <div id="carruselHipertrofia" class="carousel slide bg-dark" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carruselHipertrofia" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Imagen 1"></button>
+                    <button type="button" data-bs-target="#carruselHipertrofia" data-bs-slide-to="1" aria-label="Imagen 2"></button>
+                    <button type="button" data-bs-target="#carruselHipertrofia" data-bs-slide-to="2" aria-label="Imagen 3"></button>
+                    <button type="button" data-bs-target="#carruselHipertrofia" data-bs-slide-to="3" aria-label="Imagen 4"></button>
+                    <button type="button" data-bs-target="#carruselHipertrofia" data-bs-slide-to="4" aria-label="Imagen 5"></button>
+                </div>
+                <div class="carousel-inner">
+                    <!-- Imagen 1 -->
+                    <div class="carousel-item active">
+                        <img src="imagenes/imagen1.jpg.jpeg" class="d-block w-100" style="height: 480px; object-fit: contain;" alt="Entrenamiento de hipertrofia">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                            <h5>Tensión Mecánica</h5>
+                            <p>El estímulo principal para desencadenar el crecimiento muscular.</p>
+                        </div>
+                    </div>
+                    <!-- Imagen 2 -->
+                    <div class="carousel-item">
+                        <img src="imagenes/imagen2.jpg.webp" class="d-block w-100" style="height: 480px; object-fit: contain;" alt="Sobrecarga progresiva">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                            <h5>Sobrecarga Progresiva</h5>
+                            <p>Aumenta el peso o las repeticiones de manera sostenida en el tiempo.</p>
+                        </div>
+                    </div>
+                    <!-- Imagen 3 -->
+                    <div class="carousel-item">
+                        <img src="imagenes/imagen3.jpg.jpg" class="d-block w-100" style="height: 480px; object-fit: contain;" alt="Nutrición deportiva">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                            <h5>Superávit Calórico y Proteína</h5>
+                            <p>Aporta los nutrientes necesarios para reconstruir las fibras musculares.</p>
+                        </div>
+                    </div>
+                    <!-- Imagen 4 -->
+                    <div class="carousel-item">
+                        <img src="imagenes/imagen4.jpg.webp" class="d-block w-100" style="height: 480px; object-fit: contain;" alt="Descanso adecuado">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                            <h5>Recuperación y Sueño</h5>
+                            <p>El tejido muscular se regenera y crece durante la fase de descanso.</p>
+                        </div>
+                    </div>
+                    <!-- Imagen 5 -->
+                    <div class="carousel-item">
+                        <img src="imagenes/imagen5.jpg.webp" class="d-block w-100" style="height: 480px; object-fit: contain;" alt="Técnica de ejercicios">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                            <h5>Ejecución Técnica</h5>
+                            <p>Prioriza un rango de movimiento completo para maximizar el estímulo.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carruselHipertrofia" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carruselHipertrofia" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: FUNDAMENTOS (Sistema de Grillas - 3 Columnas) -->
+        <section id="fundamentos" class="container my-5">
+            <h2 class="text-center mb-4 text-uppercase text-primary fw-bold">Pilares de la Hipertrofia</h2>
+            <div class="row g-4">
+                <article class="col-12 col-md-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold text-dark">1. Tensión Mecánica</h3>
+                            <p class="card-text text-secondary">Se produce cuando el músculo genera fuerza para levantarse contra una resistencia considerable a lo largo de un rango de movimiento activo.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="col-12 col-md-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold text-dark">2. Estrés Metabólico</h3>
+                            <p class="card-text text-secondary">Ocurre por la acumulación de subproductos metabólicos (como el lactato) provocando el característico "bombeo" o congestión muscular.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="col-12 col-md-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold text-dark">3. Daño Muscular</h3>
+                            <p class="card-text text-secondary">Población de microrroturas en las miofibrillas generadas durante el esfuerzo, las cuales el cuerpo repara volviéndolas más fuertes y grandes.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: NUTRICIÓN Y RUTINAS (Sistema de Grillas - 2 Columnas) -->
+        <section id="nutricion" class="bg-white py-5">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <article class="col-12 col-lg-6">
+                        <h2 class="h3 fw-bold text-dark mb-3">Nutrición para la Ganancia Muscular</h2>
+                        <p class="text-secondary">Para construir masa muscular de forma óptima, se requiere un ligero <strong>superávit calórico</strong> (un consumo superior al gasto metabólico diario) combinado con una ingesta adecuada de macronutrientes:</p>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item">✔ <strong>Proteínas:</strong> 1.6 a 2.2 gramos por kilo de peso corporal al día.</li>
+                            <li class="list-group-item">✔ <strong>Carbohidratos:</strong> Fuente principal de energía para entrenamientos intensos.</li>
+                            <li class="list-group-item">✔ <strong>Grasas:</strong> Esenciales para el equilibrio hormonal adecuado.</li>
+                        </ul>
+                    </article>
+
+                    <article id="rutinas" class="col-12 col-lg-6">
+                        <div class="p-4 bg-light rounded border">
+                            <h3 class="h4 fw-bold mb-3">Organización de Rutinas Populares</h3>
+                            <p class="mb-2"><strong>Torso / Pierna:</strong> Permite entrenar cada grupo muscular dos veces por semana (Frecuencia 2).</p>
+                            <p class="mb-2"><strong>Push / Pull / Legs:</strong> Separa los días en movimientos de Empuje, Tirón y Pierna.</p>
+                            <p class="mb-0"><strong>Full Body:</strong> Entrenamiento de cuerpo completo en cada sesión, ideal para principiantes (3 días/semana).</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ESTADÍSTICAS -->
+        <section id="estadisticas" class="container my-5">
+            <h2 class="text-center mb-4 text-uppercase text-primary fw-bold">Estadísticas de Ganancia Muscular</h2>
+            <p class="text-center text-secondary mb-5">Proyección media de ganancia de masa muscular magra según el nivel de experiencia y las variables clave del entrenamiento.</p>
+
+            <div class="row g-4 align-items-center">
+                <!-- Tabla de Datos -->
+                <div class="col-12 col-lg-6">
+                    <div class="card shadow-sm border-0 p-3">
+                        <h3 class="h5 fw-bold text-dark mb-3 text-center">Tasas de Crecimiento Estimadas (Modelo Lyle McDonald)</h3>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Nivel de Experiencia</th>
+                                        <th scope="col">Ganancia Mensual Estimada</th>
+                                        <th scope="col">Series/Músculo (Semana)</th>
+                                        <th scope="col">Proteína Requerida</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row" class="text-primary">Principiante (1er año)</th>
+                                        <td>0.9 kg - 1.1 kg</td>
+                                        <td>10 - 12 series</td>
+                                        <td>1.6 - 1.8 g/kg</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" class="text-success">Intermedio (2do año)</th>
+                                        <td>0.4 kg - 0.5 kg</td>
+                                        <td>12 - 16 series</td>
+                                        <td>1.8 - 2.0 g/kg</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" class="text-warning">Avanzado (3er año)</th>
+                                        <td>0.2 kg - 0.25 kg</td>
+                                        <td>16 - 22 series</td>
+                                        <td>2.0 - 2.2 g/kg</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" class="text-danger">Elite (+4 años)</th>
+                                        <td>&lt; 0.1 kg</td>
+                                        <td>20 - 25 series</td>
+                                        <td>2.2 g/kg</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico Estadístico -->
+                <div class="col-12 col-lg-6">
+                    <div class="card shadow-sm border-0 p-3">
+                        <h3 class="h5 fw-bold text-dark mb-3 text-center">Potencial de Ganancia Anual (kg/año)</h3>
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="graficoHipertrofia"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: FORMULARIO DE CONTACTO -->
+        <section id="contacto" class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div class="card shadow-sm p-4 border-0">
+                        <h2 class="h3 text-center fw-bold mb-4">Formulario de Asesoría</h2>
+                        <form>
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre completo</label>
+                                <input type="text" class="form-control" id="nombre" placeholder="Ingresa tu nombre" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Correo electrónico</label>
+                                <input type="email" class="form-control" id="email" placeholder="correo@ejemplo.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="objetivo" class="form-label">Objetivo actual</label>
+                                <select class="form-select" id="objetivo">
+                                    <option selected>Ganancia de Masa Muscular (Hipertrofia)</option>
+                                    <option value="1">Recomposición Corporal</option>
+                                    <option value="2">Aumento de Fuerza</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="mensaje" class="form-label">Mensaje</label>
+                                <textarea class="form-control" id="mensaje" rows="4" placeholder="Escribe tu consulta sobre tu plan actual..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Enviar Mensaje</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. PIE DE PÁGINA -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4">
+                
+                <!-- Columna 1: Enlaces de navegación -->
+                <div class="col-12 col-md-4">
+                    <h5 class="text-uppercase fw-bold text-primary mb-3">Navegación</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#inicio" class="text-white-50 text-decoration-none d-block mb-1">Inicio</a></li>
+                        <li><a href="#fundamentos" class="text-white-50 text-decoration-none d-block mb-1">Fundamentos</a></li>
+                        <li><a href="#nutricion" class="text-white-50 text-decoration-none d-block mb-1">Nutrición</a></li>
+                        <li><a href="#rutinas" class="text-white-50 text-decoration-none d-block mb-1">Rutinas</a></li>
+                        <li><a href="#estadisticas" class="text-white-50 text-decoration-none d-block mb-1">Estadísticas</a></li>
+                        <li><a href="#contacto" class="text-white-50 text-decoration-none d-block mb-1">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 2: Datos de contacto -->
+                <div class="col-12 col-md-4">
+                    <h5 class="text-uppercase fw-bold text-primary mb-3">Contacto</h5>
+                    <p class="mb-1 text-white-50"><strong>Correo:</strong> contacto@gymhypertrophy.com</p>
+                    <p class="mb-1 text-white-50"><strong>Teléfono:</strong> +591 76671141</p>
+                    <p class="mb-0 text-white-50"><strong>Ubicación:</strong> AesGym, Av. Banzer, 4to anillo</p>
+                </div>
+
+                <!-- Columna 3: Datos del estudiante -->
+                <div class="col-12 col-md-4">
+                    <h5 class="text-uppercase fw-bold text-primary mb-3">Datos del Estudiante</h5>
+                    <p class="mb-1 text-white-50"><strong>Estudiante:</strong> Mateo Acosta Nuñez</p>
+                    <p class="mb-1 text-white-50"><strong>Materia:</strong> Programación Web 1</p>
+                    <p class="mb-0 text-white-50"><strong>Gestión:</strong> 2026</p>
+                </div>
+
+            </div>
+
+            <hr class="my-4 border-secondary">
+
+            <div class="row">
+                <div class="col text-center">
+                    <p class="mb-0 text-muted">&copy; 2026 GymHypertrophy - Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 1. Cargar la librería externa de Bootstrap primero (rutas a versión 5.3.8) -->
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 2. Tu propio código JavaScript (Incluye la generación del gráfico estadístico) -->
+    <script>
+        let i = 0;
+
+        // Renderizado del gráfico estadístico con Chart.js
+        const ctx = document.getElementById('graficoHipertrofia').getContext('2d');
+        const graficoHipertrofia = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Año 1 (Principiante)', 'Año 2 (Intermedio)', 'Año 3 (Avanzado)', 'Año 4+ (Elite)'],
+                datasets: [{
+                    label: 'Masa Muscular Magra Máxima (kg/año)',
+                    data: [11.5, 5.5, 2.5, 1.0],
+                    backgroundColor: [
+                        'rgba(13, 110, 253, 0.85)',
+                        'rgba(25, 135, 84, 0.85)',
+                        'rgba(255, 193, 7, 0.85)',
+                        'rgba(220, 53, 69, 0.85)'
+                    ],
+                    borderColor: [
+                        'rgb(13, 110, 253)',
+                        'rgb(25, 135, 84)',
+                        'rgb(255, 193, 7)',
+                        'rgb(220, 53, 69)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Kilogramos ganados / año'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
