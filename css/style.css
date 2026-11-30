@@ -1,0 +1,282 @@
+/* Paleta editorial oscura: tonos pizarra, carbón difuso y niebla */
+:root {
+  --bg-deep: #06141B;
+  --bg-slate: #11212D;
+  --surface-slate: #253745;
+  --charcoal-silk: #3C4449;
+  --cool-concrete: #9BABAB;
+  --shadowed-ash: #4A5C6A;
+  --morning-mist: #CCD0CF;
+
+  --pws-bg: var(--bg-deep);
+  --pws-line: rgba(204, 208, 207, 0.16);
+  --pws-text: var(--morning-mist);
+  --pws-muted: var(--cool-concrete);
+  --radius-panel: 18px;
+
+  --bs-body-bg: var(--pws-bg);
+  --bs-body-color: var(--pws-text);
+  --bs-border-color: var(--pws-line);
+  --bs-font-sans-serif: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body {
+  background-color: var(--pws-bg);
+  min-height: 100%;
+}
+
+body {
+  color: var(--pws-text);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 1. Iluminación difusa clara alrededor para que resalte la silueta oscura */
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 24% 14%, rgba(220, 226, 226, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 82% 22%, rgba(185, 195, 197, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 15% 65%, rgba(140, 155, 160, 0.20) 0%, transparent 52%),
+    radial-gradient(circle at 88% 78%, rgba(130, 145, 150, 0.18) 0%, transparent 50%),
+    linear-gradient(180deg, #1b2830 0%, #09151c 100%);
+}
+
+/* 2. Silueta orgánica oscura difuminada en el centro/fondo */
+.bg-silhouette {
+  position: fixed;
+  inset: -5%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.92;
+  filter: blur(42px);
+}
+
+.bg-silhouette svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 3. Capa del contenido principal */
+.content-layer {
+  z-index: 2;
+}
+
+/* 4. Grano de película: ruido monocromo, de tamaño fijo y parejo en toda la pantalla */
+.bg-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.075;
+  background-size: 200px 200px;
+  background-repeat: repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1.2 1.2 1.2 0 -1.3 1.2 1.2 1.2 0 -1.3 1.2 1.2 1.2 0 -1.3 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Paneles invisibles: el contenido se apoya directo sobre el fondo atmosférico.
+   Solo las tarjetas de Ariana y Mateo (.persona) conservan caja y borde. */
+.panel,
+.panel-hero {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.border-soft {
+  border-color: var(--pws-line) !important;
+}
+
+.text-muted-soft { color: var(--pws-muted); }
+.tracking-wide { letter-spacing: 0.06em; }
+.tracking-wider { letter-spacing: 0.1em; }
+.panel { text-shadow: 0 1px 14px rgba(6, 20, 27, 0.55); }
+.intro { max-width: 62ch; line-height: 1.75; color: rgba(225, 230, 230, 0.92); }
+
+/* Tipografía editorial */
+h1, h3.tec, .persona-nombre, .editorial-title {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+h3.tec {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tec-line {
+  font-weight: 400;
+  color: var(--cool-concrete);
+  opacity: 0.65;
+}
+
+.tec-desc {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(225, 230, 230, 0.88);
+}
+
+/* Botón estilo píldora translúcida */
+.btn-mist {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: rgba(204, 208, 207, 0.15);
+  --bs-btn-border-color: rgba(204, 208, 207, 0.38);
+  --bs-btn-hover-color: #06141B;
+  --bs-btn-hover-bg: var(--morning-mist);
+  --bs-btn-hover-border-color: var(--morning-mist);
+  --bs-btn-active-color: #06141B;
+  --bs-btn-active-bg: #fff;
+  --bs-btn-focus-shadow-rgb: 204, 208, 207;
+  border-radius: 999px;
+  padding: 0.6rem 1.45rem;
+  font-size: 0.95rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a:focus-visible, .btn:focus-visible {
+  outline: 2px solid var(--morning-mist);
+  outline-offset: 3px;
+}
+
+/* Lista de unidades */
+.unidades {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--morning-mist);
+  --bs-list-group-border-color: var(--pws-line);
+}
+.unidades .list-group-item {
+  padding-left: 0;
+  padding-right: 0;
+  font-size: 0.95rem;
+}
+.unidades .list-group-item::before {
+  color: var(--cool-concrete);
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Enlaces directos y píldoras */
+.enlace-persona {
+  color: var(--morning-mist);
+  text-decoration: none;
+  transition: padding 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+  border-radius: 8px;
+}
+.enlace-persona:hover {
+  color: #fff;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.pill-tag {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--pws-line);
+  color: var(--morning-mist);
+  transition: all 0.3s ease;
+}
+.enlace-persona:hover .pill-tag {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+/* Tarjetas de Ariana y Mateo */
+.persona {
+  background: rgba(17, 33, 45, 0.45);
+  border: 1px solid var(--pws-line) !important;
+  border-radius: var(--radius-panel) !important;
+  min-height: 29rem;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+}
+
+.persona:hover, .persona:focus-within {
+  transform: translateY(-4px);
+  border-color: rgba(204, 208, 207, 0.35) !important;
+}
+
+.persona-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(1) contrast(1.08);
+  opacity: 0.44;
+  mix-blend-mode: luminosity;
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.persona:hover .persona-img, .persona:focus-within .persona-img {
+  opacity: 0.6;
+  transform: scale(1.05);
+}
+
+/* Viñeta y niebla suave sobre el retrato */
+.persona-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(204, 208, 207, 0.16), transparent 55%),
+    linear-gradient(to top, rgba(6, 20, 27, 0.92) 0%, rgba(6, 20, 27, 0.25) 55%, rgba(6, 20, 27, 0.42) 100%);
+}
+
+/* Iniciales A. y M. */
+.inicial {
+  font-size: clamp(8.5rem, 13vw, 13rem);
+  line-height: 1;
+  margin-top: 1.25rem;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: -0.02em;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.4s ease;
+}
+.inicial-a { font-family: "Abril Fatface", Georgia, serif; }
+.inicial-m { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 900; }
+
+.persona:hover .inicial {
+  color: #fff;
+  transform: translateX(4px);
+}
+
+.persona-nombre {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Entrada al cargar */
+.fade-target { animation: entra 0.7s ease both; animation-delay: var(--d, 0s); }
+@keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Animación al elegir un integrante */
+.fade-target { transition: opacity 0.45s ease, transform 0.6s ease; }
+body.saliendo .fade-target { opacity: 0; transform: scale(0.98); animation: none; }
+body.saliendo .fade-target.elegido { opacity: 1; transform: none; }
+body.saliendo .elegido .inicial { transform: scale(1.35); color: #fff; opacity: 0; transition: transform 0.6s ease, opacity 0.5s ease 0.15s; }
+body.saliendo .elegido .persona-nombre, body.saliendo .elegido .btn, body.saliendo .elegido p { opacity: 0; transition: opacity 0.25s ease; }
+body.saliendo .elegido .persona-img { opacity: 0.65; transform: scale(1.12); }
+body.saliendo main { opacity: 0; transition: opacity 0.3s ease 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-target, .persona-img, .inicial, .enlace-persona, .persona, .btn-mist { animation: none !important; transition: none !important; }
+}
+@media (max-width: 767.98px) { .persona { min-height: 25rem; } }
