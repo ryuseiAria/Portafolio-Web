@@ -159,3 +159,10 @@ h2 { margin: 0; color: var(--ink); font-size: 26px; font-weight: 700; letter-spa
   margin-left: auto;
   margin-right: 16px; /* Separa 16px del borde derecho */
 }
+
+/* Miniaturas de páginas HTML dentro de las tarjetas de trabajos */
+.activity-preview-grid { display: grid; gap: 9px; margin: 0 0 12px; }
+.activity-page-preview { min-width: 0; margin: 0; overflow: hidden; border: 1px solid #46515b; border-radius: 8px; background: #20252b; }
+.activity-preview-viewport { position: relative; width: 100%; overflow: hidden; aspect-ratio: 16 / 10; background: #20252b; }
+.activity-preview-viewport iframe { position: absolute; top: 0; left: 0; display: block; width: 1280px; height: 800px; border: 0; background: #fff; pointer-events: none; transform: scale(.25); transform-origin: top left; }
+.activity-page-preview figcaption { padding: 5px 8px; overflow: hidden; color: var(--muted); border-top: 1px solid #3e525d; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
